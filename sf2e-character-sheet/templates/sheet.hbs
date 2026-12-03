@@ -47,6 +47,48 @@
           <label><span>МАКС.</span><input type="number" value="{{hp.max}}" disabled /></label>
           <label><span>ВРЕМ.</span><input type="number" name="system.attributes.hp.temp" value="{{hp.temp}}" {{#unless editable}}disabled{{/unless}} /></label>
         </div>
+        <div class="sf-dying-bar">
+          <button
+            type="button"
+            class="sf-recovery-btn {{#if dying.isDying}}active{{/if}}"
+            data-action="rollRecovery"
+            title="Спасбросок «При смерти» (Проверка восстановления)"
+          >
+            <i class="fa-solid fa-dice-d20"></i>
+          </button>
+
+          <div class="sf-pip-group">
+            <span class="sf-pip-label">ПРИ СМЕРТИ</span>
+            <div class="sf-pips">
+              {{#each dying.pips}}
+              <button
+                type="button"
+                class="sf-pip sf-pip-dying {{#if filled}}filled{{/if}}"
+                data-action="toggleDying"
+                data-index="{{index}}"
+                title="При смерти {{index}}"
+                {{#unless @root.editable}}disabled{{/unless}}
+              ></button>
+              {{/each}}
+            </div>
+          </div>
+
+          <div class="sf-pip-group">
+            <span class="sf-pip-label">РАНЕН</span>
+            <div class="sf-pips">
+              {{#each wounded.pips}}
+              <button
+                type="button"
+                class="sf-pip sf-pip-wounded {{#if filled}}filled{{/if}}"
+                data-action="toggleWounded"
+                data-index="{{index}}"
+                title="Ранен {{index}}"
+                {{#unless @root.editable}}disabled{{/unless}}
+              ></button>
+              {{/each}}
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="sf-panel sf-defense-grid">

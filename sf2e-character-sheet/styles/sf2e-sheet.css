@@ -781,3 +781,93 @@
   min-height: 80px;
   color: var(--sf-text);
 }
+/* Блок «При смерти» и «Ранен» */
+.sf2e-scifi-sheet .sf-dying-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--sf-border);
+}
+
+.sf2e-scifi-sheet .sf-recovery-btn {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+  color: var(--sf-muted);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf2e-scifi-sheet .sf-recovery-btn:hover {
+  border-color: var(--sf-danger);
+  color: #fecdd3;
+}
+
+.sf2e-scifi-sheet .sf-recovery-btn.active {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: var(--sf-danger);
+  color: #fda4af;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.35);
+}
+
+.sf2e-scifi-sheet .sf-pip-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.sf2e-scifi-sheet .sf-pip-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sf-muted);
+  white-space: nowrap;
+}
+
+.sf2e-scifi-sheet .sf-pips {
+  display: flex;
+  gap: 4px;
+}
+
+.sf2e-scifi-sheet .sf-pip {
+  width: 13px;
+  height: 13px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #070b12;
+  cursor: pointer;
+}
+
+.sf2e-scifi-sheet .sf-pip-dying {
+  border: 2px solid var(--sf-danger);
+}
+
+.sf2e-scifi-sheet .sf-pip-dying.filled {
+  background: var(--sf-danger);
+  box-shadow: 0 0 6px rgba(244, 63, 94, 0.65);
+}
+
+.sf2e-scifi-sheet .sf-pip-wounded {
+  border: 2px solid var(--sf-amber);
+}
+
+.sf2e-scifi-sheet .sf-pip-wounded.filled {
+  background: var(--sf-amber);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+}

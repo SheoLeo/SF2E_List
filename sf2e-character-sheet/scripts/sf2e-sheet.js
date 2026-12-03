@@ -102,7 +102,10 @@ Hooks.once("setup", () => {
         rollSpellAttack: SF2eSciFiSheet._onRollSpellAttack,
         castSpell: SF2eSciFiSheet._onCastSpell,
         adjustSlot: SF2eSciFiSheet._onAdjustSlot,
-        toggleFocus: SF2eSciFiSheet._onToggleFocus
+        toggleFocus: SF2eSciFiSheet._onToggleFocus,
+        rollRecovery: SF2eSciFiSheet._onRollRecovery,
+        toggleDying: SF2eSciFiSheet._onToggleDying,
+        toggleWounded: SF2eSciFiSheet._onToggleWounded
       }
     };
 
@@ -121,6 +124,29 @@ Hooks.once("setup", () => {
       const hpMax = Math.max(1, Number(actor.system.attributes?.hp?.max ?? 1));
       const hpTemp = Number(actor.system.attributes?.hp?.temp ?? 0);
       const hpPercent = Math.max(0, Math.min(100, Math.round((hpVal / hpMax) * 100)));
+
+      const dyingVal = Number(actor.system.attributes?.dying?.value ?? 0);
+      const dyingMax = Math.max(1, Number(actor.system.attributes?.dying?.max ?? 4));
+      const dying = {
+        value: dyingVal,
+        max: dyingMax,
+        isDying: dyingVal > 0,
+        pips: Array.from({ length: dyingMax }, (_, i) => ({
+          index: i + 1,
+          filled: i < dyingVal
+        }))
+      };
+
+      const woundedVal = Number(actor.system.attributes?.wounded?.value ?? 0);
+      const woundedMax = Math.max(1, Number(actor.system.attributes?.wounded?.max ?? 3));
+      const wounded = {
+        value: woundedVal,
+        max: woundedMax,
+        pips: Array.from({ length: woundedMax }, (_, i) => ({
+          index: i + 1,
+          filled: i < woundedVal
+        }))
+      };
 
       const abilities = Object.entries(ABILITY_LABELS).map(([key, label]) => ({
         key,
@@ -185,13 +211,15 @@ Hooks.once("setup", () => {
         isCombatTab: this._activeTab === "combat",
         isFeatsTab: this._activeTab === "feats",
         isSpellsTab: this._activeTab === "spells",
-        isBioTab: this._activeTab === "biography",
         isInventoryTab: this._activeTab === "inventory",
+        isBioTab: this._activeTab === "biography",
         level: actor.level ?? actor.system.details?.level?.value ?? 1,
         ancestry: actor.ancestry?.name ?? "Родословная не выбрана",
         background: actor.background?.name ?? "Предыстория",
         className: actor.class?.name ?? "Класс",
         hp: { value: hpVal, max: actor.system.attributes?.hp?.max ?? 0, temp: hpTemp, percent: hpPercent },
+        dying,
+        wounded,
         ac: actor.armorClass?.value ?? actor.system.attributes?.ac?.value ?? 10,
         speed: actor.system.attributes?.speed?.total ?? actor.system.attributes?.speed?.value ?? 25,
         perception: formatSigned(actor.perception?.mod ?? 0),
@@ -234,7 +262,8 @@ Hooks.once("setup", () => {
         })
         .sort((a, b) => Number(b.isCondition) - Number(a.isCondition) || a.name.localeCompare(b.name, "ru"));
     }
-async _prepareBiography(actor) {
+
+    async _prepareBiography(actor) {
       const details = actor.system.details ?? {};
       const biography = details.biography ?? {};
       const TextEditorImpl = foundry.applications?.ux?.TextEditor?.implementation ?? TextEditor;
@@ -264,6 +293,7 @@ async _prepareBiography(actor) {
         enrichedCampaignNotes: await enrich(campaignNotes)
       };
     }
+
     _prepareFeatsAndAbilities(actor) {
       const buckets = {
         actions: { id: "actions", label: "ДЕЙСТВИЯ И СПОСОБНОСТИ", items: [] },
@@ -551,6 +581,51 @@ async _prepareBiography(actor) {
       const current = Number(this.document.system.resources?.focus?.value ?? 0);
       const next = clicked === current ? clicked - 1 : clicked;
       await this.document.update({ "system.resources.focus.value": Math.max(0, next) });
+    }
+
+    static async _onRollRecovery(event) {
+      const dyingVal = Number(this.document.system.attributes?.dying?.value ?? 0);
+      if (dyingVal <= 0) {
+        ui.notifications.info("Персонаж не при смерти — сначала отметьте хотя бы 1 кружок «При смерти».");
+        return;
+      }
+      if (typeof this.document.rollRecovery === "function") {
+        await this.document.rollRecovery(event);
+      }
+    }
+
+    static async _onToggleDying(_event, target) {
+      if (!this.isEditable) return;
+      const clicked = Number(target.dataset.index);
+      const current = Number(this.document.system.attributes?.dying?.value ?? 0);
+      const next = clicked === current ? clicked - 1 : clicked;
+
+      if (next > current) {
+        for (let i = current; i < next; i++) {
+          await this.document.increaseCondition("dying");
+        }
+      } else if (next < current) {
+        for (let i = current; i > next; i--) {
+          await this.document.decreaseCondition("dying");
+        }
+      }
+    }
+
+    static async _onToggleWounded(_event, target) {
+      if (!this.isEditable) return;
+      const clicked = Number(target.dataset.index);
+      const current = Number(this.document.system.attributes?.wounded?.value ?? 0);
+      const next = clicked === current ? clicked - 1 : clicked;
+
+      if (next > current) {
+        for (let i = current; i < next; i++) {
+          await this.document.increaseCondition("wounded");
+        }
+      } else if (next < current) {
+        for (let i = current; i > next; i--) {
+          await this.document.decreaseCondition("wounded");
+        }
+      }
     }
 
     static async _onAdjustCredits() {
