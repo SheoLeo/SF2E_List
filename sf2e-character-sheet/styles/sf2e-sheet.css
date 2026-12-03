@@ -1,0 +1,783 @@
+.sf2e-scifi-sheet {
+  --sf-bg: #090e17;
+  --sf-panel: #101927;
+  --sf-panel-alt: #142033;
+  --sf-border: rgba(56, 189, 248, 0.28);
+  --sf-accent: #38bdf8;
+  --sf-accent-glow: rgba(56, 189, 248, 0.2);
+  --sf-amber: #f59e0b;
+  --sf-emerald: #34d399;
+  --sf-danger: #f43f5e;
+  --sf-text: #e2e8f0;
+  --sf-muted: #7e95b1;
+  font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+.sf2e-scifi-sheet .window-content {
+  padding: 0;
+  background: var(--sf-bg);
+  color: var(--sf-text);
+}
+
+.sf-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 45%),
+    var(--sf-bg);
+}
+
+/* Шапка */
+.sf-header {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, #111d2e 0%, #0b121e 100%);
+  border-bottom: 1px solid var(--sf-border);
+}
+
+.sf-portrait-wrap {
+  width: 74px;
+  height: 74px;
+  border: 1px solid var(--sf-accent);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--sf-accent-glow);
+}
+
+.sf-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+
+.sf-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf-name-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--sf-border);
+  color: #f8fafc;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 4px;
+}
+
+.sf-name-input:focus {
+  outline: none;
+  border-bottom-color: var(--sf-accent);
+}
+
+.sf-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sf-chip {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: var(--sf-text);
+}
+
+.sf-chip-accent {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: var(--sf-accent);
+  color: #bae6fd;
+}
+
+.sf-header-metrics {
+  display: flex;
+  gap: 10px;
+}
+
+.sf-metric-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--sf-panel);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+}
+
+.sf-metric-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--sf-muted);
+  margin-bottom: 4px;
+}
+
+.sf-metric-input {
+  width: 52px;
+  text-align: center;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  color: var(--sf-accent);
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.sf-credits-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-credits-input {
+  width: 96px;
+  color: var(--sf-emerald);
+}
+
+/* Вкладки */
+.sf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #0c1320;
+  border-bottom: 1px solid var(--sf-border);
+}
+
+.sf-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--sf-muted);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-tab-btn:hover {
+  color: var(--sf-text);
+  border-color: var(--sf-border);
+}
+
+.sf-tab-btn.active {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--sf-accent);
+}
+
+/* Сетка контента */
+.sf-body {
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 14px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sf-sidebar,
+.sf-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sf-panel {
+  background: var(--sf-panel);
+  border: 1px solid var(--sf-border);
+  border-left: 3px solid var(--sf-accent);
+  border-radius: 4px;
+  padding: 12px;
+}
+
+.sf-panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--sf-accent);
+  margin-bottom: 10px;
+}
+
+.sf-no-margin {
+  margin-bottom: 0;
+}
+
+/* Здоровье */
+.sf-hp-bar {
+  height: 7px;
+  background: #070b12;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.sf-hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0ea5e9, var(--sf-emerald));
+  transition: width 0.2s ease;
+}
+
+.sf-hp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sf-hp-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--sf-muted);
+  text-align: center;
+}
+
+.sf-hp-grid input {
+  width: 100%;
+  text-align: center;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text);
+  font-weight: 700;
+  padding: 4px 2px;
+  border-radius: 3px;
+}
+
+/* Защита и спасброски */
+.sf-defense-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sf-defense-grid .sf-rollable {
+  grid-column: span 2;
+}
+
+.sf2e-scifi-sheet .sf-stat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  line-height: 1.2;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: var(--sf-text);
+}
+
+.sf2e-scifi-sheet .sf-tile-label {
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: var(--sf-muted);
+}
+
+.sf2e-scifi-sheet .sf-tile-value {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.sf-saves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sf-save-row,
+.sf-skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: var(--sf-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sf-rollable:hover {
+  border-color: var(--sf-accent);
+  box-shadow: 0 0 10px var(--sf-accent-glow);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+/* Панель активных эффектов */
+.sf-effects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sf-effect-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-left: 2px solid var(--sf-emerald);
+  border-radius: 3px;
+}
+
+.sf-effect-card.sf-is-condition {
+  border-left-color: var(--sf-amber);
+}
+
+.sf-effect-card.sf-is-expired {
+  opacity: 0.55;
+  border-left-color: var(--sf-danger);
+}
+
+.sf-effect-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  border: 1px solid var(--sf-border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sf-effect-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sf-effect-name {
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--sf-text);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sf-effect-name:hover {
+  color: var(--sf-accent);
+}
+
+.sf-effect-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 11px;
+  border-radius: 2px;
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.sf-effect-duration {
+  font-size: 10px;
+  color: var(--sf-muted);
+}
+
+.sf-effect-controls {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+/* Характеристики и навыки */
+.sf-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.sf-ability-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 6px;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+}
+
+.sf-ability-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sf-muted);
+  letter-spacing: 0.08em;
+}
+
+.sf-ability-mod {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sf-accent);
+}
+
+.sf-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.sf-skill-mod {
+  font-weight: 700;
+  color: var(--sf-accent);
+}
+
+/* Общие списки (атаки, черты, заклинания, инвентарь) */
+.sf-strikes-list,
+.sf-inventory-list,
+.sf-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sf-strike-card,
+.sf-inv-row,
+.sf-list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+}
+
+.sf-item-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid var(--sf-border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sf-strike-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.sf-strike-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sf-strike-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sf-inv-name,
+.sf-row-name {
+  flex: 1;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--sf-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sf-inv-name:hover,
+.sf-row-name:hover {
+  color: var(--sf-accent);
+}
+
+.sf-glyph {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--sf-accent);
+  letter-spacing: 1px;
+}
+
+.sf-pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--sf-border);
+  color: #bae6fd;
+  white-space: nowrap;
+}
+
+.sf-inv-meta {
+  font-size: 12px;
+  color: var(--sf-muted);
+}
+
+/* Заклинания и фокус-очки */
+.sf-focus-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sf-focus-pips {
+  display: flex;
+  gap: 8px;
+}
+
+.sf-focus-pip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--sf-accent);
+  background: #070b12;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sf-focus-pip.filled {
+  background: var(--sf-accent);
+  box-shadow: 0 0 8px var(--sf-accent);
+}
+
+.sf-spell-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--sf-border);
+}
+
+.sf-tradition-tag {
+  font-size: 11px;
+  color: var(--sf-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sf-spell-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-dc-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: var(--sf-text);
+}
+
+.sf-spell-rank-block {
+  margin-bottom: 12px;
+}
+
+.sf-spell-rank-block:last-child {
+  margin-bottom: 0;
+}
+
+.sf-rank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sf-muted);
+  margin-bottom: 6px;
+}
+
+.sf-slot-counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-slot-count {
+  color: var(--sf-accent);
+  font-weight: 700;
+  min-width: 34px;
+  text-align: center;
+}
+
+.sf-spell-expended {
+  opacity: 0.45;
+}
+
+.sf-spell-expended .sf-row-name {
+  text-decoration: line-through;
+}
+
+/* Кнопки */
+.sf-action-btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--sf-accent);
+  color: #e0f2fe;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sf-action-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+.sf-dmg-btn {
+  background: rgba(244, 63, 94, 0.15);
+  border-color: var(--sf-danger);
+  color: #fecdd3;
+}
+
+.sf-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text);
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf-icon-btn:hover {
+  border-color: var(--sf-accent);
+}
+
+.sf-mini-btn {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text);
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sf-mini-btn:hover {
+  border-color: var(--sf-accent);
+}
+
+.sf-icon-btn.sf-danger:hover,
+.sf-mini-btn.sf-danger:hover {
+  border-color: var(--sf-danger);
+  color: var(--sf-danger);
+}
+
+.sf-empty-hint {
+  color: var(--sf-muted);
+  font-size: 12px;
+  margin: 4px 0;
+}
+/* Вкладка биографии */
+.sf-bio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sf-bio-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sf-bio-wide {
+  grid-column: 1 / -1;
+}
+
+.sf-bio-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sf-bio-field span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sf-muted);
+}
+
+.sf-bio-field input,
+.sf-bio-field textarea {
+  width: 100%;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: var(--sf-text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  resize: vertical;
+}
+
+.sf-bio-field input:focus,
+.sf-bio-field textarea:focus {
+  outline: none;
+  border-color: var(--sf-accent);
+  box-shadow: 0 0 8px var(--sf-accent-glow);
+}
+
+.sf2e-scifi-sheet prose-mirror,
+.sf-bio-readonly {
+  display: block;
+  min-height: 96px;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  padding: 8px 10px;
+  color: var(--sf-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sf2e-scifi-sheet prose-mirror .editor-content,
+.sf2e-scifi-sheet prose-mirror .ProseMirror {
+  min-height: 80px;
+  color: var(--sf-text);
+}

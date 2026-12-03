@@ -1,0 +1,24 @@
+{
+  "id": "sf2e-character-sheet",
+  "title": "SF2E Sci-Fi Character Sheet",
+  "version": "2.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/sf2e-sheet.js"
+  ],
+  "styles": [
+    "styles/sf2e-sheet.css"
+  ]
+}
