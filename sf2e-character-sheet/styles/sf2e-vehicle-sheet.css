@@ -1,0 +1,63 @@
+.sf2e-vehicle-sheet .sf-veh-tag-input {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: #bae6fd;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  width: 210px;
+}
+
+.sf2e-vehicle-sheet .sf-shield-panel {
+  border-left-color: #818cf8;
+}
+
+.sf2e-vehicle-sheet .sf-shield-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #38bdf8);
+  transition: width 0.2s ease;
+}
+
+.sf2e-vehicle-sheet .sf-veh-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sf2e-vehicle-sheet .sf-veh-two-col label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--sf-muted);
+  text-align: center;
+}
+
+.sf2e-vehicle-sheet .sf-veh-two-col input {
+  width: 100%;
+  text-align: center;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  color: #a5b4fc;
+  font-weight: 700;
+  padding: 4px 2px;
+  border-radius: 3px;
+}
+
+.sf2e-vehicle-sheet .sf-edit-tile input {
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.sf2e-vehicle-sheet .sf-edit-tile input:focus {
+  outline: none;
+  color: var(--sf-accent);
+}

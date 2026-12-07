@@ -1,0 +1,175 @@
+<div class="sf-shell">
+  <header class="sf-header">
+    <div class="sf-portrait-wrap" data-action="editImage" title="Сменить изображение техники">
+      <img class="sf-portrait" src="{{actor.img}}" alt="{{actor.name}}" />
+    </div>
+
+    <div class="sf-identity">
+      <input class="sf-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Название корабля / техники" {{#unless editable}}disabled{{/unless}} />
+      <div class="sf-meta-row">
+        <input class="sf-veh-tag-input" type="text" name="flags.sf2e-character-sheet.vehicleCategory" value="{{vehicleCategory}}" placeholder="Тип (Звездолёт / Мех / Авто)" {{#unless editable}}disabled{{/unless}} />
+        <input class="sf-veh-tag-input" type="text" name="flags.sf2e-character-sheet.powerCore" value="{{powerCore}}" placeholder="Реактор / Двигатель" {{#unless editable}}disabled{{/unless}} />
+      </div>
+    </div>
+
+    <div class="sf-header-metrics">
+      <div class="sf-metric-box">
+        <span class="sf-metric-label">УРОВЕНЬ</span>
+        <input class="sf-metric-input" type="number" name="system.details.level.value" value="{{level}}" min="0" max="25" {{#unless editable}}disabled{{/unless}} />
+      </div>
+      <div class="sf-metric-box sf-credits-box">
+        <span class="sf-metric-label">КРЕДИТЫ</span>
+        <input class="sf-metric-input sf-credits-input" type="number" name="flags.sf2e-character-sheet.credits" value="{{credits}}" min="0" {{#unless editable}}disabled{{/unless}} />
+      </div>
+    </div>
+  </header>
+
+  <nav class="sf-tabs">
+    <button type="button" class="sf-tab-btn {{#if isSystemsTab}}active{{/if}}" data-action="switchTab" data-tab="systems"><i class="fa-solid fa-rocket"></i> Системы и ТТХ</button>
+    <button type="button" class="sf-tab-btn {{#if isCargoTab}}active{{/if}}" data-action="switchTab" data-tab="cargo"><i class="fa-solid fa-boxes-stacked"></i> Грузовой отсек</button>
+    <button type="button" class="sf-tab-btn {{#if isNotesTab}}active{{/if}}" data-action="switchTab" data-tab="notes"><i class="fa-solid fa-clipboard-list"></i> Бортовой журнал</button>
+  </nav>
+
+  <div class="sf-body">
+    <aside class="sf-sidebar">
+      <!-- Энергощиты -->
+      <section class="sf-panel sf-shield-panel">
+        <div class="sf-panel-title">ЭНЕРГОЩИТЫ (SP)</div>
+        <div class="sf-hp-bar"><div class="sf-shield-fill" style="width: {{shields.percent}}%;"></div></div>
+        <div class="sf-veh-two-col">
+          <label><span>ТЕК.</span><input type="number" name="flags.sf2e-character-sheet.shieldsValue" value="{{shields.value}}" min="0" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>МАКС.</span><input type="number" name="flags.sf2e-character-sheet.shieldsMax" value="{{shields.max}}" min="0" {{#unless editable}}disabled{{/unless}} /></label>
+        </div>
+      </section>
+
+      <!-- Прочность корпуса -->
+      <section class="sf-panel">
+        <div class="sf-panel-title">КОРПУС (ОЗ) · ПОРОГ ПОЛОМКИ: {{hp.brokenThreshold}}</div>
+        <div class="sf-hp-bar"><div class="sf-hp-fill" style="width: {{hp.percent}}%;"></div></div>
+        <div class="sf-hp-grid">
+          <label><span>ТЕК.</span><input type="number" name="system.attributes.hp.value" value="{{hp.value}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>МАКС.</span><input type="number" name="system.attributes.hp.max" value="{{hp.max}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>ВРЕМ.</span><input type="number" name="system.attributes.hp.temp" value="{{hp.temp}}" {{#unless editable}}disabled{{/unless}} /></label>
+        </div>
+      </section>
+
+      <!-- Броня и защита -->
+      <section class="sf-panel sf-defense-grid">
+        <label class="sf-stat-tile sf-edit-tile">
+          <span class="sf-tile-label">КБ</span>
+          <input type="number" name="system.attributes.ac.value" value="{{ac}}" {{#unless editable}}disabled{{/unless}} />
+        </label>
+        <label class="sf-stat-tile sf-edit-tile">
+          <span class="sf-tile-label">ТВЁРДОСТЬ</span>
+          <input type="number" name="system.attributes.hardness" value="{{hardness}}" {{#unless editable}}disabled{{/unless}} />
+        </label>
+        <button type="button" class="sf-stat-tile sf-rollable" data-action="rollFortitude" title="Бросок стойкости техники">
+          <span class="sf-tile-label">СТОЙКОСТЬ</span>
+          <span class="sf-tile-value">{{fortitude}}</span>
+        </button>
+      </section>
+    </aside>
+
+    <main class="sf-content">
+      {{#if isSystemsTab}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">ТАКТИКО-ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ</div>
+        <div class="sf-bio-grid">
+          <label class="sf-bio-field sf-bio-wide">
+            <span>СКОРОСТЬ / МАНЁВРЕННОСТЬ</span>
+            <input type="text" name="system.details.speed" value="{{speed}}" placeholder="Например: полёт 60 фт, гипердвигатель 2" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field sf-bio-wide">
+            <span>ПРОВЕРКА ПИЛОТИРОВАНИЯ</span>
+            <input type="text" name="system.details.pilotingCheck" value="{{pilotingCheck}}" placeholder="Пилотирование (КС 20)" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>ЭКИПАЖ</span>
+            <input type="text" name="system.details.crew" value="{{crew}}" placeholder="1 пилот, 2 стрелка" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>ПАССАЖИРЫ</span>
+            <input type="text" name="system.details.passengers" value="{{passengers}}" placeholder="4" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>КС ТАРАНА</span>
+            <input type="number" name="system.details.collisionDC.value" value="{{collisionDC}}" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field sf-bio-wide">
+            <span>УРОН ОТ ТАРАНА</span>
+            <input type="text" name="system.details.collisionDamage" value="{{collisionDamage}}" placeholder="4d10 дробящего" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>ДЛИНА (ФТ)</span>
+            <input type="number" name="system.details.space.long" value="{{space.long}}" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>ШИРИНА (ФТ)</span>
+            <input type="number" name="system.details.space.wide" value="{{space.wide}}" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>ВЫСОТА (ФТ)</span>
+            <input type="number" name="system.details.space.high" value="{{space.high}}" {{#unless editable}}disabled{{/unless}} />
+          </label>
+        </div>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">БОРТОВЫЕ СИСТЕМЫ И ВООРУЖЕНИЕ</div>
+        {{#if actions.length}}
+        <div class="sf-item-list">
+          {{#each actions}}
+          <div class="sf-list-row">
+            <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+            <button type="button" class="sf-row-name" data-action="openItem" data-item-id="{{id}}">{{name}}</button>
+            <button type="button" class="sf-icon-btn" data-action="postItem" data-item-id="{{id}}" title="В чат"><i class="fa-solid fa-comment-dots"></i></button>
+            {{#if @root.editable}}
+            <button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}" title="Удалить"><i class="fa-solid fa-trash"></i></button>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Перетащите действия, турели или системы из компендиума прямо в окно листа.</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{#if isCargoTab}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">ГРУЗОВОЙ ОТСЕК</div>
+        {{#if cargo.length}}
+        <div class="sf-inventory-list">
+          {{#each cargo}}
+          <div class="sf-inv-row">
+            <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+            <button type="button" class="sf-inv-name" data-action="openItem" data-item-id="{{id}}">{{name}}</button>
+            <span class="sf-inv-meta">×{{qty}}</span>
+            <span class="sf-inv-meta">Вес: {{bulk}}</span>
+            {{#if @root.editable}}
+            <button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}"><i class="fa-solid fa-trash"></i></button>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Трюм пуст. Перетащите снаряжение или груз из компендиума.</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{#if isNotesTab}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">ОПИСАНИЕ И БОРТОВОЙ ЖУРНАЛ</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.description" value="{{description}}" toggled>
+          {{{enrichedDescription}}}
+        </prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedDescription}}}</div>
+        {{/if}}
+      </section>
+      {{/if}}
+    </main>
+  </div>
+</div>

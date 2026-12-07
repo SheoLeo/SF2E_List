@@ -16,9 +16,22 @@
     ]
   },
   "esmodules": [
-    "scripts/sf2e-sheet.js"
+    "scripts/sf2e-sheet.js",
+    "scripts/sf2e-vehicle-sheet.js",
+    "scripts/sf2e-npc-sheet.js",
+    "scripts/sf2e-loot-sheet.js",
+    "scripts/sf2e-party-sheet.js",
+    "scripts/sf2e-familiar-sheet.js",
+    "scripts/sf2e-hazard-sheet.js"
   ],
   "styles": [
-    "styles/sf2e-sheet.css"
+    "styles/sf2e-sheet.css",
+    "styles/sf2e-sheet-alt.css",
+    "styles/sf2e-vehicle-sheet.css",
+    "styles/sf2e-npc-sheet.css",
+    "styles/sf2e-loot-sheet.css",
+    "styles/sf2e-party-sheet.css",
+    "styles/sf2e-familiar-sheet.css",
+    "styles/sf2e-hazard-sheet.css"
   ]
 }

@@ -665,5 +665,17 @@ Hooks.once("setup", () => {
     label: "SF2E Sci-Fi Sheet"
   });
 
+class SF2eSciFiSheetAlt extends SF2eSciFiSheet {
+    static DEFAULT_OPTIONS = {
+      classes: ["sf2e-scifi-alt"]
+    };
+  }
+
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(ActorDoc, MODULE_ID, SF2eSciFiSheetAlt, {
+    types: ["character"],
+    makeDefault: false,
+    label: "SF2E Sci-Fi sheet ALT"
+  });
+
   console.log(`${MODULE_ID} | Автономный Sci-Fi лист зарегистрирован`);
 });

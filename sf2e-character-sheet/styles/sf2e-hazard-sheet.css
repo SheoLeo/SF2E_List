@@ -1,0 +1,77 @@
+.sf2e-hazard-sheet {
+  --sf-accent: #ef4444;
+  --sf-border: rgba(239, 68, 68, 0.34);
+  --sf-accent-glow: rgba(239, 68, 68, 0.22);
+}
+
+.sf2e-hazard-sheet .sf-haz-complex-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid var(--sf-border);
+  color: #fecaca;
+  cursor: pointer;
+}
+
+.sf2e-hazard-sheet .sf-haz-complex-toggle input {
+  margin: 0;
+}
+
+.sf2e-hazard-sheet .sf-haz-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.sf2e-hazard-sheet .sf-haz-two-col label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--sf-muted);
+  text-align: center;
+}
+
+.sf2e-hazard-sheet .sf-haz-two-col input {
+  width: 100%;
+  text-align: center;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text);
+  font-weight: 700;
+  padding: 4px 2px;
+  border-radius: 3px;
+}
+
+.sf2e-hazard-sheet .sf-haz-stealth,
+.sf2e-hazard-sheet .sf-haz-iwr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf2e-hazard-sheet .sf-haz-select {
+  height: 30px;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: var(--sf-text);
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.sf2e-hazard-sheet .sf-iwr-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sf-muted);
+  margin-bottom: 4px;
+}

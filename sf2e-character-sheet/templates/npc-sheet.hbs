@@ -1,0 +1,265 @@
+<div class="sf-shell">
+  <header class="sf-header">
+    <div class="sf-portrait-wrap" data-action="editImage" title="Сменить портрет НИП">
+      <img class="sf-portrait" src="{{actor.img}}" alt="{{actor.name}}" />
+    </div>
+
+    <div class="sf-identity">
+      <input class="sf-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Имя НИП / Существа" {{#unless editable}}disabled{{/unless}} />
+      <div class="sf-meta-row">
+        {{#each traits}}
+        <span class="sf-chip">{{this}}</span>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="sf-header-metrics">
+      <div class="sf-npc-adj-group">
+        <span class="sf-metric-label">ШАБЛОН</span>
+        <div class="sf-npc-adj-btns">
+          <button type="button" class="sf-adj-btn {{#if isWeak}}active{{/if}}" data-action="setAdjustment" data-adjustment="weak" {{#unless editable}}disabled{{/unless}}>Слаб.</button>
+          <button type="button" class="sf-adj-btn {{#if isNormal}}active{{/if}}" data-action="setAdjustment" data-adjustment="" {{#unless editable}}disabled{{/unless}}>Обыч.</button>
+          <button type="button" class="sf-adj-btn sf-adj-elite {{#if isElite}}active{{/if}}" data-action="setAdjustment" data-adjustment="elite" {{#unless editable}}disabled{{/unless}}>Элит.</button>
+        </div>
+      </div>
+
+      <div class="sf-metric-box">
+        <span class="sf-metric-label">УРОВЕНЬ</span>
+        <input class="sf-metric-input" type="number" name="system.details.level.value" value="{{level}}" min="-1" max="25" {{#unless editable}}disabled{{/unless}} />
+      </div>
+    </div>
+  </header>
+
+  <nav class="sf-tabs">
+    <button type="button" class="sf-tab-btn {{#if isMainTab}}active{{/if}}" data-action="switchTab" data-tab="main"><i class="fa-solid fa-crosshairs"></i> Бой и статы</button>
+    <button type="button" class="sf-tab-btn {{#if isSpellsTab}}active{{/if}}" data-action="switchTab" data-tab="spells"><i class="fa-solid fa-bolt"></i> Заклинания</button>
+    <button type="button" class="sf-tab-btn {{#if isInventoryTab}}active{{/if}}" data-action="switchTab" data-tab="inventory"><i class="fa-solid fa-box-open"></i> Снаряжение</button>
+    <button type="button" class="sf-tab-btn {{#if isNotesTab}}active{{/if}}" data-action="switchTab" data-tab="notes"><i class="fa-solid fa-user-secret"></i> Заметки ГМ</button>
+  </nav>
+
+  <div class="sf-body">
+    <aside class="sf-sidebar">
+      <section class="sf-panel">
+        <div class="sf-panel-title">ОЧКИ ЗДОРОВЬЯ</div>
+        <div class="sf-hp-bar"><div class="sf-hp-fill" style="width: {{hp.percent}}%;"></div></div>
+        <div class="sf-hp-grid">
+          <label><span>ТЕК.</span><input type="number" name="system.attributes.hp.value" value="{{hp.value}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>МАКС.</span><input type="number" name="system.attributes.hp.max" value="{{hp.max}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>ВРЕМ.</span><input type="number" name="system.attributes.hp.temp" value="{{hp.temp}}" {{#unless editable}}disabled{{/unless}} /></label>
+        </div>
+      </section>
+
+      <section class="sf-panel sf-defense-grid">
+        <div class="sf-stat-tile"><span class="sf-tile-label">КБ</span><span class="sf-tile-value">{{ac}}</span></div>
+        <div class="sf-stat-tile"><span class="sf-tile-label">СКОРОСТЬ</span><span class="sf-tile-value">{{speed}} <small>фт</small></span></div>
+        <button type="button" class="sf-stat-tile sf-rollable" data-action="rollPerception" title="Бросок восприятия">
+          <span class="sf-tile-label">ВОСПРИЯТИЕ</span><span class="sf-tile-value">{{perception}}</span>
+        </button>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">СПАСБРОСКИ</div>
+        <div class="sf-saves-list">
+          {{#each saves}}
+          <button type="button" class="sf-save-row sf-rollable" data-action="rollSave" data-slug="{{slug}}">
+            <span>{{label}}</span><strong>{{mod}}</strong>
+          </button>
+          {{/each}}
+        </div>
+      </section>
+
+      <section class="sf-panel sf-effects-panel">
+        <div class="sf-panel-title">АКТИВНЫЕ ЭФФЕКТЫ ({{activeEffects.length}})</div>
+        {{#if activeEffects.length}}
+        <div class="sf-effects-list">
+          {{#each activeEffects}}
+          <div class="sf-effect-card {{#if isCondition}}sf-is-condition{{/if}} {{#if expired}}sf-is-expired{{/if}}">
+            <img class="sf-effect-icon" src="{{img}}" alt="{{name}}" />
+            <div class="sf-effect-info">
+              <button type="button" class="sf-effect-name" data-action="openItem" data-item-id="{{id}}">
+                {{name}}{{#if badge}}<span class="sf-effect-badge">{{badge}}</span>{{/if}}
+              </button>
+              {{#if duration}}<span class="sf-effect-duration">{{duration}}</span>{{/if}}
+            </div>
+            {{#if @root.editable}}
+            <div class="sf-effect-controls">
+              {{#if isValued}}
+              <button type="button" class="sf-mini-btn" data-action="adjustCondition" data-slug="{{slug}}" data-delta="-1">−</button>
+              <button type="button" class="sf-mini-btn" data-action="adjustCondition" data-slug="{{slug}}" data-delta="1">+</button>
+              {{/if}}
+              {{#unless locked}}
+              <button type="button" class="sf-mini-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}"><i class="fa-solid fa-xmark"></i></button>
+              {{/unless}}
+            </div>
+            {{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Нет активных состояний или эффектов.</p>
+        {{/if}}
+      </section>
+    </aside>
+
+    <main class="sf-content">
+      {{#if isMainTab}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">ХАРАКТЕРИСТИКИ</div>
+        <div class="sf-abilities-grid">
+          {{#each abilities}}
+          <div class="sf-ability-card"><span class="sf-ability-label">{{label}}</span><span class="sf-ability-mod">{{mod}}</span></div>
+          {{/each}}
+        </div>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">АТАКИ</div>
+        {{#if strikes.length}}
+        <div class="sf-strikes-list">
+          {{#each strikes}}
+          <div class="sf-strike-card">
+            <img class="sf-item-icon" src="{{img}}" alt="{{label}}" />
+            <div class="sf-strike-info">
+              <div class="sf-strike-name">{{label}}</div>
+              <div class="sf-strike-actions">
+                {{#each variants}}
+                <button type="button" class="sf-action-btn" data-action="rollStrike" data-index="{{../index}}" data-variant="{{index}}">{{label}}</button>
+                {{/each}}
+                <button type="button" class="sf-action-btn sf-dmg-btn" data-action="rollDamage" data-index="{{index}}">Урон</button>
+              </div>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Атак нет. Перетащите оружие или атаки из компендиума.</p>
+        {{/if}}
+      </section>
+
+      {{#if specialAbilities.length}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">ОСОБЫЕ СПОСОБНОСТИ И ДЕЙСТВИЯ</div>
+        <div class="sf-item-list">
+          {{#each specialAbilities}}
+          <div class="sf-list-row">
+            <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+            <button type="button" class="sf-row-name" data-action="openItem" data-item-id="{{id}}">{{name}}{{#if glyph}}<span class="sf-glyph">{{glyph}}</span>{{/if}}</button>
+            <button type="button" class="sf-icon-btn" data-action="postItem" data-item-id="{{id}}" title="В чат"><i class="fa-solid fa-comment-dots"></i></button>
+            {{#if @root.editable}}<button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+          </div>
+          {{/each}}
+        </div>
+      </section>
+      {{/if}}
+
+      {{#if skills.length}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">НАВЫКИ</div>
+        <div class="sf-skills-grid">
+          {{#each skills}}
+          <button type="button" class="sf-skill-row sf-rollable" data-action="rollSkill" data-slug="{{slug}}">
+            <span class="sf-skill-name">{{label}}</span><span class="sf-skill-mod">{{mod}}</span>
+          </button>
+          {{/each}}
+        </div>
+      </section>
+      {{/if}}
+      {{/if}}
+
+      {{#if isSpellsTab}}
+        {{#if spellEntries.length}}
+          {{#each spellEntries}}
+          <section class="sf-panel sf-spell-entry" data-entry-id="{{id}}">
+            <div class="sf-spell-entry-header">
+              <div>
+                <div class="sf-panel-title sf-no-margin">{{name}}</div>
+                {{#if tradition}}<span class="sf-tradition-tag">{{tradition}}</span>{{/if}}
+              </div>
+              <div class="sf-spell-stats">
+                {{#if attackMod}}<button type="button" class="sf-action-btn" data-action="rollSpellAttack" data-entry-id="{{id}}">Атака {{attackMod}}</button>{{/if}}
+                {{#if dc}}<span class="sf-dc-badge">КС {{dc}}</span>{{/if}}
+              </div>
+            </div>
+            {{#each groups}}
+            <div class="sf-spell-rank-block">
+              <div class="sf-rank-header">
+                <span>{{label}}</span>
+                {{#if hasSlots}}
+                <div class="sf-slot-counter">
+                  {{#if @root.editable}}<button type="button" class="sf-mini-btn" data-action="adjustSlot" data-entry-id="{{../id}}" data-rank="{{rank}}" data-delta="-1">−</button>{{/if}}
+                  <span class="sf-slot-count">{{usesValue}} / {{usesMax}}</span>
+                  {{#if @root.editable}}<button type="button" class="sf-mini-btn" data-action="adjustSlot" data-entry-id="{{../id}}" data-rank="{{rank}}" data-delta="1">+</button>{{/if}}
+                </div>
+                {{/if}}
+              </div>
+              <div class="sf-item-list">
+                {{#each spells}}
+                <div class="sf-list-row {{#if expended}}sf-spell-expended{{/if}}">
+                  <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+                  <button type="button" class="sf-row-name" data-action="openItem" data-item-id="{{id}}">{{name}}{{#if glyph}}<span class="sf-glyph">{{glyph}}</span>{{/if}}</button>
+                  <button type="button" class="sf-action-btn" data-action="castSpell" data-entry-id="{{../../id}}" data-spell-id="{{id}}" data-rank="{{rank}}" data-slot-id="{{slotId}}">Сотворить</button>
+                  {{#if @root.editable}}<button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+                </div>
+                {{/each}}
+              </div>
+            </div>
+            {{/each}}
+          </section>
+          {{/each}}
+        {{else}}
+        <section class="sf-panel">
+          <div class="sf-panel-title">ЗАКЛИНАНИЯ</div>
+          <p class="sf-empty-hint">У этого НИП нет источников заклинаний.</p>
+        </section>
+        {{/if}}
+      {{/if}}
+
+      {{#if isInventoryTab}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">КРЕДИТЫ И СНАРЯЖЕНИЕ</div>
+        <div class="sf-npc-credits-bar">
+          <span>Кредиты при себе:</span>
+          <input class="sf-metric-input sf-credits-input" type="number" name="flags.sf2e-character-sheet.credits" value="{{credits}}" min="0" {{#unless editable}}disabled{{/unless}} />
+        </div>
+        {{#if inventory.length}}
+        <div class="sf-inventory-list">
+          {{#each inventory}}
+          <div class="sf-inv-row">
+            <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+            <button type="button" class="sf-inv-name" data-action="openItem" data-item-id="{{id}}">{{name}}</button>
+            <span class="sf-inv-meta">×{{qty}}</span>
+            <span class="sf-inv-meta">Вес: {{bulk}}</span>
+            {{#if @root.editable}}<button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Снаряжения нет. Перетащите предметы из компендиума.</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{#if isNotesTab}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">ПУБЛИЧНОЕ ОПИСАНИЕ</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.publicNotes" value="{{publicNotes}}" toggled>{{{enrichedPublicNotes}}}</prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedPublicNotes}}}</div>
+        {{/if}}
+      </section>
+
+      {{#if isGM}}
+      <section class="sf-panel sf-gm-secret-panel">
+        <div class="sf-panel-title">СЕКРЕТНЫЕ ЗАМЕТКИ МАСТЕРА (ТОЛЬКО ГМ)</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.privateNotes" value="{{privateNotes}}" toggled>{{{enrichedPrivateNotes}}}</prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedPrivateNotes}}}</div>
+        {{/if}}
+      </section>
+      {{/if}}
+      {{/if}}
+    </main>
+  </div>
+</div>

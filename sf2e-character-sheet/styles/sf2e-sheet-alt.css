@@ -1,0 +1,243 @@
+/* =========================================================
+   SF2E SCI-FI SHEET ALT — Acid / Brutalist Cyberpunk HUD
+   ========================================================= */
+.sf2e-scifi-sheet.sf2e-scifi-alt {
+  /* Основная палитра (кислотно-жёлтый + циан на чёрном).
+     Можете поменять --sf-accent на:
+     #00f5d4 (циан), #39ff14 (неон-зелёный), #ff007f (маджента), #ff3b1f (оранжево-красный) */
+  --sf-bg: #030305;
+  --sf-panel: #08080c;
+  --sf-panel-alt: #0e0e14;
+  --sf-border: rgba(252, 238, 10, 0.35);
+  --sf-accent: #fcee0a;
+  --sf-secondary: #00f0ff;
+  --sf-accent-glow: rgba(252, 238, 10, 0.25);
+  --sf-emerald: #39ff14;
+  --sf-amber: #ff7a00;
+  --sf-danger: #ff0055;
+  --sf-text: #f4f4f6;
+  --sf-muted: #78788a;
+  font-family: "Consolas", "Courier New", monospace;
+}
+
+/* Жёсткие углы и фон с техно-сеткой */
+.sf2e-scifi-alt * {
+  border-radius: 0 !important;
+}
+
+.sf2e-scifi-alt .window-header {
+  background: #000000;
+  border-bottom: 2px solid var(--sf-accent);
+  color: var(--sf-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.sf2e-scifi-alt .sf-shell {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    var(--sf-bg);
+  background-size: 24px 24px;
+}
+
+/* Шапка в стиле постера */
+.sf2e-scifi-alt .sf-header {
+  background: #000000;
+  border-bottom: 2px solid var(--sf-accent);
+  position: relative;
+}
+
+.sf2e-scifi-alt .sf-portrait-wrap {
+  border: 2px solid var(--sf-secondary);
+  box-shadow: 4px 4px 0 var(--sf-accent);
+}
+
+.sf2e-scifi-alt .sf-name-input {
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sf-accent);
+  border-bottom: 2px solid var(--sf-border);
+}
+
+.sf2e-scifi-alt .sf-name-input:focus {
+  border-bottom-color: var(--sf-secondary);
+}
+
+.sf2e-scifi-alt .sf-chip {
+  background: #000000;
+  border: 1px solid var(--sf-muted);
+  color: var(--sf-text);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.sf2e-scifi-alt .sf-chip-accent {
+  background: var(--sf-accent);
+  border-color: var(--sf-accent);
+  color: #000000;
+}
+
+.sf2e-scifi-alt .sf-metric-box {
+  background: #000000;
+  border: 1px solid var(--sf-accent);
+  box-shadow: 3px 3px 0 rgba(252, 238, 10, 0.25);
+}
+
+.sf2e-scifi-alt .sf-metric-input {
+  background: #08080c;
+  border: 1px solid var(--sf-muted);
+  color: var(--sf-accent);
+}
+
+.sf2e-scifi-alt .sf-credits-input {
+  color: var(--sf-emerald);
+  border-color: rgba(57, 255, 20, 0.45);
+}
+
+/* Вкладки */
+.sf2e-scifi-alt .sf-tabs {
+  background: #000000;
+  border-bottom: 1px solid var(--sf-border);
+  gap: 4px;
+}
+
+.sf2e-scifi-alt .sf-tab-btn {
+  border: 1px solid #22222c;
+  color: var(--sf-muted);
+  letter-spacing: 0.1em;
+}
+
+.sf2e-scifi-alt .sf-tab-btn:hover {
+  border-color: var(--sf-secondary);
+  color: var(--sf-secondary);
+}
+
+.sf2e-scifi-alt .sf-tab-btn.active {
+  background: var(--sf-accent);
+  border-color: var(--sf-accent);
+  color: #000000;
+  font-weight: 800;
+}
+
+/* Панели и заголовки с префиксом // */
+.sf2e-scifi-alt .sf-panel {
+  background: var(--sf-panel);
+  border: 1px solid #232330;
+  border-top: 2px solid var(--sf-accent);
+  border-left: 1px solid #232330;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.sf2e-scifi-alt .sf-panel-title {
+  color: var(--sf-accent);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sf2e-scifi-alt .sf-panel-title::before {
+  content: "// ";
+  color: var(--sf-secondary);
+}
+
+/* Полоса ОЗ */
+.sf2e-scifi-alt .sf-hp-bar {
+  height: 9px;
+  background: #000000;
+  border: 1px solid #2a2a38;
+}
+
+.sf2e-scifi-alt .sf-hp-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--sf-emerald),
+    var(--sf-emerald) 6px,
+    #14a800 6px,
+    #14a800 12px
+  );
+}
+
+/* Плитки, спасброски, навыки */
+.sf2e-scifi-alt .sf-stat-tile,
+.sf2e-scifi-alt .sf-ability-card,
+.sf2e-scifi-alt .sf-save-row,
+.sf2e-scifi-alt .sf-skill-row,
+.sf2e-scifi-alt .sf-strike-card,
+.sf2e-scifi-alt .sf-inv-row,
+.sf2e-scifi-alt .sf-list-row {
+  background: #040407;
+  border: 1px solid #262636;
+}
+
+.sf2e-scifi-alt .sf-ability-mod,
+.sf2e-scifi-alt .sf-skill-mod {
+  color: var(--sf-secondary);
+}
+
+.sf2e-scifi-alt .sf-rollable:hover {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--sf-secondary);
+  box-shadow: 2px 2px 0 var(--sf-secondary);
+}
+
+/* Кнопки действий */
+.sf2e-scifi-alt .sf-action-btn {
+  background: #000000;
+  border: 1px solid var(--sf-secondary);
+  color: var(--sf-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sf2e-scifi-alt .sf-action-btn:hover {
+  background: var(--sf-secondary);
+  color: #000000;
+}
+
+.sf2e-scifi-alt .sf-dmg-btn {
+  border-color: var(--sf-danger);
+  color: var(--sf-danger);
+}
+
+.sf2e-scifi-alt .sf-dmg-btn:hover {
+  background: var(--sf-danger);
+  color: #000000;
+}
+
+.sf2e-scifi-alt .sf-icon-btn,
+.sf2e-scifi-alt .sf-mini-btn {
+  background: #000000;
+  border: 1px solid #2e2e40;
+  color: var(--sf-text);
+}
+
+.sf2e-scifi-alt .sf-icon-btn:hover,
+.sf2e-scifi-alt .sf-mini-btn:hover {
+  border-color: var(--sf-accent);
+  color: var(--sf-accent);
+}
+
+/* Блок «При смерти» — квадратные диоды вместо кружков */
+.sf2e-scifi-alt .sf-pip {
+  width: 12px;
+  height: 12px;
+}
+
+/* Поля ввода биографии */
+.sf2e-scifi-alt .sf-bio-field input,
+.sf2e-scifi-alt .sf-bio-field textarea,
+.sf2e-scifi-alt prose-mirror,
+.sf2e-scifi-alt .sf-bio-readonly {
+  background: #000000;
+  border: 1px solid #2a2a38;
+}
+
+.sf2e-scifi-alt .sf-bio-field input:focus,
+.sf2e-scifi-alt .sf-bio-field textarea:focus {
+  border-color: var(--sf-secondary);
+  box-shadow: 2px 2px 0 var(--sf-secondary);
+}

@@ -1,0 +1,154 @@
+<div class="sf-shell">
+  <header class="sf-header">
+    <div class="sf-portrait-wrap" data-action="editImage" title="Сменить иконку опасности">
+      <img class="sf-portrait" src="{{actor.img}}" alt="{{actor.name}}" />
+    </div>
+
+    <div class="sf-identity">
+      <input class="sf-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Название опасности / ловушки" {{#unless editable}}disabled{{/unless}} />
+      <div class="sf-meta-row">
+        <span class="sf-chip sf-chip-accent">ОПАСНОСТЬ</span>
+        <label class="sf-haz-complex-toggle">
+          <input type="checkbox" name="system.details.isComplex" {{checked isComplex}} {{#unless editable}}disabled{{/unless}} />
+          <span>{{#if isComplex}}СЛОЖНАЯ{{else}}ПРОСТАЯ{{/if}}</span>
+        </label>
+        {{#each traits}}
+        <span class="sf-chip">{{this}}</span>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="sf-header-metrics">
+      <div class="sf-metric-box">
+        <span class="sf-metric-label">УРОВЕНЬ</span>
+        <input class="sf-metric-input" type="number" name="system.details.level.value" value="{{level}}" min="-1" max="25" {{#unless editable}}disabled{{/unless}} />
+      </div>
+    </div>
+  </header>
+
+  <div class="sf-body">
+    <aside class="sf-sidebar">
+      <section class="sf-panel">
+        <div class="sf-panel-title">ЗАЩИТА И ПРОЧНОСТЬ</div>
+        <div class="sf-hp-bar"><div class="sf-hp-fill" style="width: {{hp.percent}}%;"></div></div>
+        <div class="sf-haz-two-col">
+          <label><span>ТЕК. ОЗ</span><input type="number" name="system.attributes.hp.value" value="{{hp.value}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>МАКС. ОЗ</span><input type="number" name="system.attributes.hp.max" value="{{hp.max}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>КБ</span><input type="number" name="system.attributes.ac.value" value="{{ac}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>ТВЁРДОСТЬ</span><input type="number" name="system.attributes.hardness" value="{{hardness}}" {{#unless editable}}disabled{{/unless}} /></label>
+        </div>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">СКРЫТНОСТЬ И ЗВУК</div>
+        <div class="sf-haz-stealth">
+          <label class="sf-bio-field">
+            <span>МОД. СКРЫТНОСТИ (КС {{stealthDC}})</span>
+            <input type="number" name="system.attributes.stealth.value" value="{{stealthValue}}" {{#unless editable}}disabled{{/unless}} />
+          </label>
+          <label class="sf-bio-field">
+            <span>ИЗДАЁТ ЗВУК?</span>
+            <select class="sf-haz-select" name="system.attributes.emitsSound" {{#unless editable}}disabled{{/unless}}>
+              <option value="encounter" {{#if isSoundEncounter}}selected{{/if}}>Во время столкновений</option>
+              <option value="true" {{#if isSoundTrue}}selected{{/if}}>Всегда</option>
+              <option value="false" {{#if isSoundFalse}}selected{{/if}}>Нет</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">СПАСБРОСКИ</div>
+        <div class="sf-saves-list">
+          {{#each saves}}
+          <button type="button" class="sf-save-row {{#if rollable}}sf-rollable{{/if}}" data-action="rollSave" data-slug="{{slug}}" {{#unless rollable}}disabled{{/unless}}>
+            <span>{{label}}</span><strong>{{mod}}</strong>
+          </button>
+          {{/each}}
+        </div>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">ИММУНИТЕТЫ / СЛАБОСТИ / СОПР.</div>
+        <div class="sf-haz-iwr">
+          <div>
+            <span class="sf-iwr-label">Иммунитеты:</span>
+            {{#if immunities.length}}
+            <div class="sf-meta-row">{{#each immunities}}<span class="sf-chip">{{this}}</span>{{/each}}</div>
+            {{else}}<span class="sf-empty-hint">Нет</span>{{/if}}
+          </div>
+          <div>
+            <span class="sf-iwr-label">Слабости:</span>
+            {{#if weaknesses.length}}
+            <div class="sf-meta-row">{{#each weaknesses}}<span class="sf-chip">{{this}}</span>{{/each}}</div>
+            {{else}}<span class="sf-empty-hint">Нет</span>{{/if}}
+          </div>
+          <div>
+            <span class="sf-iwr-label">Сопротивления:</span>
+            {{#if resistances.length}}
+            <div class="sf-meta-row">{{#each resistances}}<span class="sf-chip">{{this}}</span>{{/each}}</div>
+            {{else}}<span class="sf-empty-hint">Нет</span>{{/if}}
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="sf-content">
+      <section class="sf-panel">
+        <div class="sf-panel-title">ДЕЙСТВИЯ И РЕАКЦИИ</div>
+        {{#if actions.length}}
+        <div class="sf-item-list">
+          {{#each actions}}
+          <div class="sf-list-row">
+            <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+            <button type="button" class="sf-row-name" data-action="openItem" data-item-id="{{id}}">{{name}}{{#if glyph}}<span class="sf-glyph">{{glyph}}</span>{{/if}}</button>
+            <button type="button" class="sf-icon-btn" data-action="postItem" data-item-id="{{id}}" title="В чат"><i class="fa-solid fa-comment-dots"></i></button>
+            {{#if @root.editable}}<button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}" title="Удалить"><i class="fa-solid fa-trash"></i></button>{{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Перетащите действия или атаки опасности из компендиума прямо в это окно.</p>
+        {{/if}}
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">ОПИСАНИЕ</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.description" value="{{description}}" toggled>{{{enrichedDescription}}}</prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedDescription}}}</div>
+        {{/if}}
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">ОБЕЗВРЕЖИВАНИЕ</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.disable" value="{{disable}}" toggled>{{{enrichedDisable}}}</prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedDisable}}}</div>
+        {{/if}}
+      </section>
+
+      {{#if isComplex}}
+      <section class="sf-panel">
+        <div class="sf-panel-title">РАСПОРЯДОК (ROUTINE)</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.routine" value="{{routine}}" toggled>{{{enrichedRoutine}}}</prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedRoutine}}}</div>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">ПЕРЕЗАГРУЗКА / СБРОС (RESET)</div>
+        {{#if editable}}
+        <prose-mirror name="system.details.reset" value="{{reset}}" toggled>{{{enrichedReset}}}</prose-mirror>
+        {{else}}
+        <div class="sf-bio-readonly">{{{enrichedReset}}}</div>
+        {{/if}}
+      </section>
+    </main>
+  </div>
+</div>

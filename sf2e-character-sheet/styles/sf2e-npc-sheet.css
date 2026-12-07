@@ -1,0 +1,67 @@
+/* Акцентная полоса НИП — янтарно-красная, чтобы визуально отличать врагов/НИП от игроков */
+.sf2e-npc-sheet {
+  --sf-accent: #f97316;
+  --sf-border: rgba(249, 115, 22, 0.32);
+  --sf-accent-glow: rgba(249, 115, 22, 0.22);
+}
+
+.sf2e-npc-sheet .sf-npc-adj-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--sf-panel);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+}
+
+.sf2e-npc-sheet .sf-npc-adj-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.sf2e-npc-sheet .sf-adj-btn {
+  height: 26px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  color: var(--sf-muted);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.sf2e-npc-sheet .sf-adj-btn:hover {
+  color: var(--sf-text);
+  border-color: var(--sf-accent);
+}
+
+.sf2e-npc-sheet .sf-adj-btn.active {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: var(--sf-accent);
+  color: #ffedd5;
+}
+
+.sf2e-npc-sheet .sf-adj-btn.sf-adj-elite.active {
+  background: rgba(244, 63, 94, 0.25);
+  border-color: var(--sf-danger);
+  color: #fecdd3;
+}
+
+.sf2e-npc-sheet .sf-npc-credits-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--sf-border);
+  font-size: 12px;
+  color: var(--sf-muted);
+}
+
+.sf2e-npc-sheet .sf-gm-secret-panel {
+  border-left-color: var(--sf-danger);
+}

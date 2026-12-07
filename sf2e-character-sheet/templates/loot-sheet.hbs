@@ -1,0 +1,111 @@
+<div class="sf-shell">
+  <div class="sf-loot-layout">
+    <!-- Левая колонка: иконка и действия -->
+    <aside class="sf-loot-sidebar">
+      <div class="sf-loot-portrait" data-action="editImage" title="Сменить иконку контейнера">
+        <img src="{{actor.img}}" alt="{{actor.name}}" />
+      </div>
+
+      <div class="sf-loot-actions">
+        {{#if editable}}
+        <button type="button" class="sf-loot-btn" data-action="distributeCredits">
+          <i class="fa-solid fa-coins"></i> Распределить кредиты
+        </button>
+        {{/if}}
+
+        {{#if isGM}}
+        <button type="button" class="sf-loot-btn" data-action="lootSelected">
+          <i class="fa-solid fa-box-open"></i> Обыскать выделенные токены
+        </button>
+
+        <label class="sf-loot-checkbox">
+          <span>Скрыть при опустошении</span>
+          <input type="checkbox" name="system.hiddenWhenEmpty" {{checked hiddenWhenEmpty}} />
+        </label>
+        {{/if}}
+      </div>
+    </aside>
+
+    <!-- Правая область: заголовок, кредиты и инвентарь -->
+    <main class="sf-loot-main">
+      <header class="sf-loot-header">
+        <input class="sf-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Название тайника" {{#unless editable}}disabled{{/unless}} />
+        <select class="sf-loot-mode" name="system.lootSheetType" {{#unless editable}}disabled{{/unless}}>
+          <option value="Loot" {{#if isLootMode}}selected{{/if}}>ДОБЫЧА</option>
+          <option value="Merchant" {{#if isMerchantMode}}selected{{/if}}>ТОРГОВЕЦ</option>
+        </select>
+      </header>
+
+      <!-- Панель кредитов и общей ценности -->
+      <section class="sf-panel sf-loot-currency-bar">
+        <div class="sf-loot-credits-group">
+          <span class="sf-metric-label">КРЕДИТЫ</span>
+          <div class="sf-credits-row">
+            <input class="sf-metric-input sf-credits-input" type="number" name="flags.sf2e-character-sheet.credits" value="{{credits}}" min="0" {{#unless editable}}disabled{{/unless}} />
+            {{#if editable}}
+            <button type="button" class="sf-icon-btn" data-action="adjustCredits" title="Прибавить или списать кредиты">
+              <i class="fa-solid fa-plus-minus"></i>
+            </button>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="sf-loot-wealth-summary">
+          <div><span class="sf-muted-label">Всего кредитов:</span> <strong>{{credits}} кр.</strong></div>
+          <div><span class="sf-muted-label">Общее богатство:</span> <strong class="sf-emerald-text">{{totalWealth}} кр.</strong></div>
+        </div>
+      </section>
+
+      <!-- Поиск -->
+      <div class="sf-loot-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="sf-loot-search" value="{{searchQuery}}" placeholder="Искать в инвентаре..." />
+      </div>
+
+      <!-- Категории предметов -->
+      <div class="sf-loot-categories">
+        {{#each categories}}
+        <section class="sf-panel sf-loot-cat-panel">
+          <div class="sf-loot-cat-header">
+            <span class="sf-cat-title">{{label}}</span>
+            <span class="sf-col-val">ЦЕННОСТЬ</span>
+            <span class="sf-col-qty">КОЛ-ВО</span>
+            <span class="sf-col-bulk">МАССА</span>
+            <span class="sf-col-act"></span>
+          </div>
+
+          {{#if items.length}}
+          <div class="sf-item-list">
+            {{#each items}}
+            <div class="sf-loot-item-row" data-name="{{name}}">
+              <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+              <button type="button" class="sf-row-name" data-action="openItem" data-item-id="{{id}}">{{name}}</button>
+              <span class="sf-col-val sf-emerald-text">{{value}} кр.</span>
+              <span class="sf-col-qty">×{{qty}}</span>
+              <span class="sf-col-bulk">{{bulk}}</span>
+              <div class="sf-col-act">
+                {{#if @root.canTake}}
+                <button type="button" class="sf-mini-btn" data-action="takeItem" data-item-id="{{id}}" title="Забрать себе">
+                  <i class="fa-solid fa-hand-holding"></i>
+                </button>
+                {{/if}}
+                {{#if @root.editable}}
+                <button type="button" class="sf-mini-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}" title="Удалить">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+                {{/if}}
+              </div>
+            </div>
+            {{/each}}
+          </div>
+          {{/if}}
+        </section>
+        {{/each}}
+      </div>
+
+      <footer class="sf-loot-footer">
+        <span>ОБЩАЯ МАССА: <strong>{{totalBulk}}</strong></span>
+      </footer>
+    </main>
+  </div>
+</div>

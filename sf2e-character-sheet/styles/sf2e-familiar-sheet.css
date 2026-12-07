@@ -1,0 +1,31 @@
+.sf2e-familiar-sheet {
+  --sf-accent: #a855f7;
+  --sf-border: rgba(168, 85, 247, 0.32);
+  --sf-accent-glow: rgba(168, 85, 247, 0.22);
+}
+
+.sf2e-familiar-sheet .sf-fam-master-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--sf-panel);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+  min-width: 185px;
+}
+
+.sf2e-familiar-sheet .sf-fam-select {
+  height: 30px;
+  background: #070b12;
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+  color: var(--sf-text);
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.sf2e-familiar-sheet .sf-fam-select:focus {
+  outline: none;
+  border-color: var(--sf-accent);
+}

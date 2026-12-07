@@ -1,0 +1,132 @@
+.sf2e-party-sheet {
+  --sf-accent: #06b6d4;
+  --sf-border: rgba(6, 182, 212, 0.32);
+  --sf-accent-glow: rgba(6, 182, 212, 0.2);
+}
+
+.sf2e-party-sheet .sf-party-total-credits {
+  font-size: 18px;
+  font-weight: 700;
+  color: #34d399;
+  padding: 2px 4px;
+}
+
+.sf2e-party-sheet .sf-party-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sf2e-party-sheet .sf-party-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.sf2e-party-sheet .sf-member-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sf2e-party-sheet .sf-member-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sf2e-party-sheet .sf-member-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--sf-accent);
+  object-fit: cover;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf2e-party-sheet .sf-member-head {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sf2e-party-sheet .sf-member-name {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sf2e-party-sheet .sf-member-sub {
+  font-size: 11px;
+  color: var(--sf-muted);
+}
+
+.sf2e-party-sheet .sf-member-hp-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--sf-muted);
+}
+
+.sf2e-party-sheet .sf-member-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.sf2e-party-sheet .sf-mstat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 4px;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 3px;
+}
+
+.sf2e-party-sheet .sf-mstat span {
+  font-size: 9px;
+  color: var(--sf-muted);
+  letter-spacing: 0.06em;
+}
+
+.sf2e-party-sheet .sf-mstat strong {
+  font-size: 14px;
+  color: var(--sf-text);
+}
+
+.sf2e-party-sheet .sf-explore-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--sf-panel-alt);
+  border: 1px solid var(--sf-border);
+  border-radius: 4px;
+}
+
+.sf2e-party-sheet .sf-explore-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.sf2e-party-sheet .sf-party-stash-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf2e-party-sheet .sf-party-empty {
+  text-align: center;
+  padding: 28px 16px;
+}

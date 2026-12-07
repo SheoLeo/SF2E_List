@@ -1,0 +1,119 @@
+<div class="sf-shell">
+  <header class="sf-header">
+    <div class="sf-portrait-wrap" data-action="editImage" title="Сменить портрет фамильяра">
+      <img class="sf-portrait" src="{{actor.img}}" alt="{{actor.name}}" />
+    </div>
+
+    <div class="sf-identity">
+      <input class="sf-name-input" type="text" name="name" value="{{actor.name}}" placeholder="Имя фамильяра / дрона" {{#unless editable}}disabled{{/unless}} />
+      <div class="sf-meta-row">
+        <span class="sf-chip sf-chip-accent">ФАМИЛЬЯР</span>
+        <span class="sf-chip">МИНЬОН</span>
+        <span class="sf-chip">КРОШЕЧНЫЙ</span>
+        {{#each traits}}
+        <span class="sf-chip">{{this}}</span>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="sf-fam-master-box">
+      <span class="sf-metric-label">ВЛАДЕЛЕЦ</span>
+      <select class="sf-fam-select" name="system.master.id" {{#unless editable}}disabled{{/unless}}>
+        <option value="">Выберите хозяина...</option>
+        {{#each masters}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </header>
+
+  <div class="sf-body">
+    <aside class="sf-sidebar">
+      <section class="sf-panel">
+        <div class="sf-panel-title">ОЧКИ ЗДОРОВЬЯ</div>
+        <div class="sf-hp-bar"><div class="sf-hp-fill" style="width: {{hp.percent}}%;"></div></div>
+        <div class="sf-hp-grid">
+          <label><span>ТЕК.</span><input type="number" name="system.attributes.hp.value" value="{{hp.value}}" {{#unless editable}}disabled{{/unless}} /></label>
+          <label><span>МАКС.</span><input type="number" value="{{hp.max}}" disabled /></label>
+          <label><span>ВРЕМ.</span><input type="number" name="system.attributes.hp.temp" value="{{hp.temp}}" {{#unless editable}}disabled{{/unless}} /></label>
+        </div>
+
+        <div class="sf-dying-bar">
+          <button type="button" class="sf-recovery-btn {{#if dying.isDying}}active{{/if}}" data-action="rollRecovery" title="Спасбросок «При смерти»">
+            <i class="fa-solid fa-dice-d20"></i>
+          </button>
+          <div class="sf-pip-group">
+            <span class="sf-pip-label">ПРИ СМЕРТИ</span>
+            <div class="sf-pips">
+              {{#each dying.pips}}
+              <button type="button" class="sf-pip sf-pip-dying {{#if filled}}filled{{/if}}" data-action="toggleDying" data-index="{{index}}" {{#unless @root.editable}}disabled{{/unless}}></button>
+              {{/each}}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sf-panel sf-defense-grid">
+        <div class="sf-stat-tile"><span class="sf-tile-label">КБ</span><span class="sf-tile-value">{{ac}}</span></div>
+        <div class="sf-stat-tile"><span class="sf-tile-label">СКОРОСТЬ</span><span class="sf-tile-value">{{speed}} <small>фт</small></span></div>
+        <button type="button" class="sf-stat-tile sf-rollable" data-action="rollPerception" title="Бросок восприятия">
+          <span class="sf-tile-label">ВОСПРИЯТИЕ</span><span class="sf-tile-value">{{perception}}</span>
+        </button>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">СПАСБРОСКИ</div>
+        <div class="sf-saves-list">
+          {{#each saves}}
+          <button type="button" class="sf-save-row sf-rollable" data-action="rollSave" data-slug="{{slug}}">
+            <span>{{label}}</span><strong>{{mod}}</strong>
+          </button>
+          {{/each}}
+        </div>
+      </section>
+    </aside>
+
+    <main class="sf-content">
+      <section class="sf-panel">
+        <div class="sf-panel-title">ПАРАМЕТРЫ ФАМИЛЬЯРА</div>
+        <label class="sf-bio-field">
+          <span>ТИП СУЩЕСТВА / МОДЕЛЬ</span>
+          <input type="text" name="system.details.creature.value" value="{{creatureType}}" placeholder="Дрон, Кибер-кот, ИИ-сфера..." {{#unless editable}}disabled{{/unless}} />
+        </label>
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">УМЕНИЯ</div>
+        {{#if abilities.length}}
+        <div class="sf-item-list">
+          {{#each abilities}}
+          <div class="sf-list-row">
+            <img class="sf-item-icon" src="{{img}}" alt="{{name}}" />
+            <button type="button" class="sf-row-name" data-action="openItem" data-item-id="{{id}}">{{name}}{{#if glyph}}<span class="sf-glyph">{{glyph}}</span>{{/if}}</button>
+            <button type="button" class="sf-icon-btn" data-action="postItem" data-item-id="{{id}}" title="В чат"><i class="fa-solid fa-comment-dots"></i></button>
+            {{#if @root.editable}}<button type="button" class="sf-icon-btn sf-danger" data-action="deleteItem" data-item-id="{{id}}" title="Удалить"><i class="fa-solid fa-trash"></i></button>{{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Перетащите умения фамильяра из компендиума прямо в это окно.</p>
+        {{/if}}
+      </section>
+
+      <section class="sf-panel">
+        <div class="sf-panel-title">НАВЫКИ</div>
+        {{#if skills.length}}
+        <div class="sf-skills-grid">
+          {{#each skills}}
+          <button type="button" class="sf-skill-row sf-rollable" data-action="rollSkill" data-slug="{{slug}}">
+            <span class="sf-skill-name">{{label}}</span><span class="sf-skill-mod">{{mod}}</span>
+          </button>
+          {{/each}}
+        </div>
+        {{else}}
+        <p class="sf-empty-hint">Выберите владельца, чтобы рассчитать модификаторы навыков.</p>
+        {{/if}}
+      </section>
+    </main>
+  </div>
+</div>
